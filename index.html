@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishGuard // Cyber Security Awareness Training</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="phishguard-container">
+    
+    <!-- Top Navigation Bar -->
+    <nav class="glass-header">
+        <div class="nav-logo">
+            <span class="logo-shield">🛡️</span>
+            <div>
+                <h2>PhishGuard</h2>
+                <p>Social Engineering Defense Module</p>
+            </div>
+        </div>
+        
+        <div class="user-scorecard">
+            <div class="score-stat">
+                <span class="stat-label">EXP Gained</span>
+                <span class="stat-val" id="expPoints">0 XP</span>
+            </div>
+            <div class="score-stat">
+                <span class="stat-label">Security Badge</span>
+                <span class="stat-val badge-pulse" id="securityBadge">Novice Agent</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- App Tabs Navigation -->
+    <div class="module-selector">
+        <button id="tabSimulator" class="module-tab active" onclick="switchModule('simulator')">
+            <span class="module-tab-icon">📥</span> Interactive Inbox Simulator
+        </button>
+        <button id="tabQuiz" class="module-tab" onclick="switchModule('quiz')">
+            <span class="module-tab-icon">❓</span> Cybersecurity Scenario Quiz
+        </button>
+        <button id="tabHub" class="module-tab" onclick="switchModule('hub')">
+            <span class="module-tab-icon">📚</span> Threat Knowledge Hub
+        </button>
+    </div>
+
+    <!-- MAIN INTERACTIVE WORKSPACE -->
+    <main class="workspace-viewport">
+        
+        <!-- MODULE 1: INBOX SIMULATOR -->
+        <section id="moduleSimulator" class="viewport-panel active">
+            <div class="panel-layout">
+                
+                <!-- Email Sidebar List -->
+                <div class="email-list-pane glass-card">
+                    <div class="pane-header">
+                        <h3>Secure Inbox</h3>
+                        <span id="unreadCount" class="unread-badge">3 Unread</span>
+                    </div>
+                    <div class="email-items" id="emailItemsContainer">
+                        <!-- Loaded dynamically via app.js -->
+                    </div>
+                </div>
+
+                <!-- Active Email View Console -->
+                <div class="email-reader-pane glass-card" id="emailReaderContainer">
+                    <div class="reader-empty-state" id="readerEmptyState">
+                        <span class="empty-icon">📩</span>
+                        <h3>Select an email to inspect</h3>
+                        <p>Evaluate headers, links, and text details to assess if the message is legitimate or a phishing attempt.</p>
+                    </div>
+                    
+                    <div class="reader-content-layout hidden" id="readerContentLayout">
+                        
+                        <!-- Email Header metadata -->
+                        <div class="email-metadata-header">
+                            <div class="meta-row">
+                                <span class="meta-lbl">From:</span>
+                                <span class="meta-val" id="emailFrom" data-flag-target="sender"></span>
+                            </div>
+                            <div class="meta-row">
+                                <span class="meta-lbl">Subject:</span>
+                                <span class="meta-val" id="emailSubject" data-flag-target="subject"></span>
+                            </div>
+                            <div class="meta-row">
+                                <span class="meta-lbl">Date:</span>
+                                <span class="meta-val" id="emailDate"></span>
+                            </div>
+                        </div>
+
+                        <!-- Email Core Body -->
+                        <div class="email-body-pane">
+                            <!-- Link warning tooltip -->
+                            <div class="hover-link-tooltip" id="linkTooltip">Link: <span id="linkTooltipUrl"></span></div>
+                            
+                            <div id="emailBodyHTML" class="email-html-wrapper">
+                                <!-- Loaded dynamically via app.js -->
+                            </div>
+                        </div>
+
+                        <!-- Decision Panel Footer -->
+                        <div class="decision-footer">
+                            <div class="verdict-prompt">
+                                <h4>Security Verdict Check: Is this email safe or a phishing attack?</h4>
+                                <p id="verdictSubtitle">Inspect the contents. If it is phishing, highlight the indicators before submitting.</p>
+                            </div>
+                            <div class="verdict-actions">
+                                <button class="btn btn-action-safe" id="btnVerdictSafe" onclick="submitVerdict(true)">
+                                    ✅ Safe to Open
+                                </button>
+                                <button class="btn btn-action-phish" id="btnVerdictPhish" onclick="submitVerdict(false)">
+                                    🚨 Flag as Phishing
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Feedback Message Banner -->
+                        <div class="feedback-banner hidden" id="feedbackBanner">
+                            <div class="feedback-header">
+                                <span id="feedbackIcon"></span>
+                                <h4 id="feedbackTitle">Verdict Saved</h4>
+                            </div>
+                            <p id="feedbackText"></p>
+                            <div class="explanation-details" id="feedbackExplanation"></div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- MODULE 2: CYBERSECURITY SCENARIO QUIZ -->
+        <section id="moduleQuiz" class="viewport-panel">
+            <div class="quiz-layout glass-card">
+                
+                <div class="quiz-intro-state" id="quizIntroState">
+                    <span class="quiz-badge">🛡️ PRACTICE QUIZ</span>
+                    <h2>Test Your Phishing Defense Skills</h2>
+                    <p>Put your training to the test with real-world scenarios. Recognize social engineering patterns, urgent pretexts, and technical indicators to earn high marks and upgrade your security agent status.</p>
+                    <button class="btn btn-start-quiz" onclick="startQuiz()">Launch Scenario Quiz</button>
+                </div>
+
+                <div class="quiz-play-state hidden" id="quizPlayState">
+                    <!-- Progress Tracker -->
+                    <div class="quiz-progress-bar">
+                        <div class="progress-fill" id="quizProgressFill" style="width: 20%;"></div>
+                    </div>
+                    <div class="quiz-meta-row">
+                        <span id="quizQuestionNum">Question 1 of 5</span>
+                        <span id="quizScoreCount">Current Score: 0/5</span>
+                    </div>
+
+                    <!-- Question Container -->
+                    <div class="question-container">
+                        <h3 id="quizQuestionText">How can you identify if a URL is spoofed or leading to a suspicious phishing website?</h3>
+                        <div class="quiz-options-list" id="quizOptionsList">
+                            <!-- Options added dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Quiz Feedback Dialog -->
+                    <div class="quiz-feedback hidden" id="quizFeedbackBox">
+                        <div class="feedback-alert-title">
+                            <span id="quizFeedbackIcon"></span>
+                            <span id="quizFeedbackResultText">Correct!</span>
+                        </div>
+                        <p id="quizFeedbackExplanation">Detailed explanation of the security concept.</p>
+                        <button class="btn btn-quiz-next" id="btnQuizNext" onclick="nextQuestion()">Next Scenario</button>
+                    </div>
+                </div>
+
+                <div class="quiz-result-state hidden" id="quizResultState">
+                    <span class="result-trophy">🏆</span>
+                    <h2>Quiz Completed!</h2>
+                    <p>Your security awareness performance metrics:</p>
+                    <div class="score-display">
+                        <span id="finalScoreVal">4 / 5</span>
+                        <p>Correct Answers</p>
+                    </div>
+                    <div class="xp-gain-card">
+                        <span>+<span id="xpGainedVal">400</span> XP Earned</span>
+                    </div>
+                    <button class="btn btn-start-quiz" onclick="resetQuiz()">Restart Quiz</button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- MODULE 3: THREAT KNOWLEDGE HUB -->
+        <section id="moduleHub" class="viewport-panel">
+            <div class="hub-grid">
+                
+                <!-- Introduction Card -->
+                <div class="hub-card hero-card glass-card">
+                    <h2>Threat Glossary & Defense Guidelines</h2>
+                    <p>Phishing is a method where attackers impersonate trustworthy entities to steal credentials, money, or sensitive corporate data. Review these vectors to build a firewall in your mind.</p>
+                </div>
+
+                <!-- Vector 1 -->
+                <div class="hub-card glass-card">
+                    <div class="card-icon-header">📩</div>
+                    <h3>Spear Phishing</h3>
+                    <p>Highly targeted attacks aimed at specific individuals or companies. The sender researches the target beforehand to craft extremely convincing pretexts (e.g. referencing recent projects or mutual colleagues).</p>
+                    <div class="indicator-tip">
+                        <strong>Red Flags:</strong> Unusual requests from executives, shifts in language style, or bypassing official channels.
+                    </div>
+                </div>
+
+                <!-- Vector 2 -->
+                <div class="hub-card glass-card">
+                    <div class="card-icon-header">💳</div>
+                    <h3>Business Email Compromise (BEC)</h3>
+                    <p>Attackers hijack or spoof corporate email accounts to trick accounts payable or partners into executing unauthorized wire transfers, redirecting invoices, or sending employee W-2 forms.</p>
+                    <div class="indicator-tip">
+                        <strong>Red Flags:</strong> Immediate changes to vendor bank details, domain lookalikes (e.g. `@corp-website.com` vs `@corp-webstie.com`).
+                    </div>
+                </div>
+
+                <!-- Vector 3 -->
+                <div class="hub-card glass-card">
+                    <div class="card-icon-header">📱</div>
+                    <h3>Smishing & Vishing</h3>
+                    <p>SMS phishing (Smishing) and Voice phishing (Vishing). Attackers leverage text messages containing malicious links (delivery updates, bank alerts) or phone calls using spoofed IDs or robotic AI voice clones to extract PINs/OTP passwords.</p>
+                    <div class="indicator-tip">
+                        <strong>Red Flags:</strong> Automated robot calls claiming your social security account is locked or SMS alerts demanding credit updates.
+                    </div>
+                </div>
+
+                <!-- Vector 4 -->
+                <div class="hub-card glass-card">
+                    <div class="card-icon-header">🎯</div>
+                    <h3>Whaling</h3>
+                    <p>A specialized form of spear phishing targeting "high-value" targets such as senior managers, CEOs, CFOs, or government officials. Whaling emails often frame scenarios as legal subpoenas, executive compliance notices, or company financial emergencies.</p>
+                    <div class="indicator-tip">
+                        <strong>Red Flags:</strong> Boardroom confidentiality warnings, high-pressure audit notices, and directives to bypass IT review.
+                    </div>
+                </div>
+
+                <!-- Best Practices Card -->
+                <div class="hub-card glass-card span-full">
+                    <h3>🛡️ Mental Firewall Checklist: 5 Golden Rules</h3>
+                    <div class="rules-grid">
+                        <div class="rule-item">
+                            <span class="rule-num">1</span>
+                            <div>
+                                <h4>Verify the Full Sender Domain</h4>
+                                <p>Don't trust the display name alone. Look closely at the domain name after the `@` symbol for extra letters, numbers, or wrong extensions.</p>
+                            </div>
+                        </div>
+                        <div class="rule-item">
+                            <span class="rule-num">2</span>
+                            <div>
+                                <h4>Hover Before Clicking</h4>
+                                <p>Always hover over links to inspect the actual destination URL in the status bar before clicking them. Check for secure `https` protocols.</p>
+                            </div>
+                        </div>
+                        <div class="rule-item">
+                            <span class="rule-num">3</span>
+                            <div>
+                                <h4>Beware of Forced Urgency</h4>
+                                <p>Phishers force quick decisions with fake deadlines ("Act within 2 hours", "Account deletion warning") to bypass critical logic.</p>
+                            </div>
+                        </div>
+                        <div class="rule-item">
+                            <span class="rule-num">4</span>
+                            <div>
+                                <h4>Never Input Credentials on Shared Links</h4>
+                                <p>If a link leads to a login screen, close the tab, navigate to the official website manually in a new browser, and log in securely.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+</div>
+
+<!-- Core Script -->
+<script src="app.js"></script>
+</body>
+</html>
